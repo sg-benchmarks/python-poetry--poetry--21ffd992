@@ -40,7 +40,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Bootstrap poetry
         run: pipx install poetry
@@ -84,7 +84,7 @@ jobs:
           echo version=$(poetry show poetry-plugin-export | grep version | cut -d : -f 2 | xargs) >> $GITHUB_OUTPUT
 
       - name: Checkout Plugin Source (poetry-plugin-export)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: poetry-plugin-export
           repository: python-poetry/poetry-plugin-export
